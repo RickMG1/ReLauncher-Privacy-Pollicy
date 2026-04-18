@@ -2,8 +2,8 @@
 
 **Application:** ReLauncher (`com.re.launcher`)
 **Effective date:** March 28, 2026
-**Last updated:** March 28, 2026
-**Version:** 1.0
+**Last updated:** April 18, 2026
+**Version:** 1.1
 
 ---
 
@@ -11,16 +11,18 @@
 
 ReLauncher is a home screen launcher application for Android 12 and above. This Privacy Policy explains what information the app accesses, how it is used, and your rights as a user.
 
-**Short version:** ReLauncher does not collect, store on any server, or transmit any personal data. There are no analytics, no advertising, no tracking SDKs, and no third-party data sharing of any kind.
+**Short version:** ReLauncher does not collect, store on any server, or transmit any personal data. The only external network request made by the app is to Open-Meteo (open-meteo.com) to display weather information on the weather live tile; this request uses your approximate location (city-level) and does not include any personal identifier. There are no analytics, no advertising, no tracking SDKs, and no third-party data sharing of any kind.
 
 ---
 
-## 1. Information We Do Not Collect
+## 1. Information We Access
+
+### Data that never leaves your device
 
 ReLauncher does **not** collect, process, or transmit:
 
 - Personal identifiers (name, email address, phone number, device ID)
-- Location data (precise or approximate)
+- Precise location data (GPS-level coordinates)
 - Browsing history or web activity
 - Contacts, call logs, or messages
 - Photos, videos, or personal files
@@ -29,7 +31,11 @@ ReLauncher does **not** collect, process, or transmit:
 - Behavioral data or usage analytics
 - Biometric data
 - Health or fitness information
-- Sensitive personal information of any kind
+- Notification content, titles, or senders
+
+### Approximate location (coarse, optional)
+
+ReLauncher requests the `ACCESS_COARSE_LOCATION` permission **solely** to fetch weather data for the weather live tile. This permission provides a city-level location (not GPS precision). The location is sent to a public weather API in a single network request to retrieve current weather conditions. It is **not** stored, logged, or used for any other purpose. You can deny this permission; the weather tile will not function, but all other features of the app remain available.
 
 ---
 
@@ -61,7 +67,8 @@ ReLauncher requests the following Android permissions. Each permission is used e
 | `RECEIVE_BOOT_COMPLETED` | Allows the launcher to restore the tile layout and configuration after the device is restarted. |
 | `VIBRATE` | Provides haptic feedback when interacting with tiles and interface elements. |
 | `EXPAND_STATUS_BAR` | Allows the user to open the system notification shade by swiping down from the home screen. |
-| `INTERNET` | Used exclusively by the Coil image library to load application icons from the local package manager. No user data is transmitted over the internet. |
+| `INTERNET` | Used to fetch weather data from a public weather API for the weather live tile, and by the Coil image library to load remote resources. No personal data is transmitted. |
+| `ACCESS_COARSE_LOCATION` | Used exclusively to obtain a city-level location for the weather live tile. Not stored, not shared, not used for any other purpose. |
 
 ### Wallpaper Permissions
 
@@ -99,7 +106,7 @@ ReLauncher requests the following Android permissions. Each permission is used e
 
 | Permission | Why it is needed |
 |---|---|
-| `BIND_NOTIFICATION_LISTENER_SERVICE` | Allows reading the count of active notifications for each application in order to display numeric badge indicators on home screen tiles. **ReLauncher does not read the content, sender, or any details of notifications.** Only the numerical count per app is used, processed in memory, and never stored or transmitted. |
+| `BIND_NOTIFICATION_LISTENER_SERVICE` | Allows reading the count of active notifications for each application in order to display numeric badge indicators on home screen tiles. **ReLauncher does not read the content, title, sender, or any details of notifications.** Only the numerical count per app is used, processed in memory, and never stored or transmitted. |
 
 ---
 
@@ -117,44 +124,57 @@ You can revoke this permission at any time in **Settings → Apps → Special ap
 
 ---
 
-## 5. Biometric Data
+## 5. Location Access — Additional Disclosure
+
+ReLauncher requests `ACCESS_COARSE_LOCATION` permission only when you enable the weather live tile. The approximate location is sent to a public weather API solely to retrieve current weather conditions for your area. ReLauncher does **not**:
+
+- Track your location over time
+- Store your location on the device beyond the active API call
+- Share your location with any party other than the weather API provider
+- Use location for advertising, analytics, or profiling of any kind
+
+You can deny or revoke this permission at any time in **Settings → Apps → ReLauncher → Permissions → Location**. Denying location will disable the weather tile; all other features remain fully functional.
+
+---
+
+## 6. Biometric Data
 
 The hidden apps vault uses Android's `BiometricPrompt` API. All biometric processing (fingerprint matching, face recognition) is performed entirely within the device's Trusted Execution Environment (TEE) or Secure Enclave, managed by Android and the device hardware manufacturer. ReLauncher **never receives, processes, or stores** any biometric data.
 
 ---
 
-## 6. Children's Privacy
+## 7. Children's Privacy
 
-ReLauncher is not directed at children under the age of 13 (or the applicable age of digital consent in your region). We do not knowingly collect any information from children. Since ReLauncher collects no personal data from any user, there is no special risk to children's privacy. If you believe a child has provided personal information through this app, please contact us so we can investigate, although we have no mechanism to receive such data.
-
----
-
-## 7. Third-Party Services and SDKs
-
-ReLauncher does not integrate any third-party SDKs that collect user data, including:
-
-- No advertising networks
-- No analytics platforms (e.g., Firebase Analytics, Mixpanel, Amplitude)
-- No crash reporting services that transmit data externally (e.g., Crashlytics, Sentry)
-- No social media SDKs
-- No attribution or marketing tracking tools
-
-**Coil** (an open-source image loading library) is used to render application icons. It operates entirely locally, loading images from the Android package manager. No network requests for user data are made.
+ReLauncher is not directed at children under the age of 13 (or the applicable age of digital consent in your region). We do not knowingly collect any personal information from children. If you believe a child has provided personal information through this app, please contact us so we can investigate.
 
 ---
 
-## 8. Data Sharing
+## 8. Third-Party Services and SDKs
 
-ReLauncher does not share any data with any third party, because no data is collected. Specifically:
+ReLauncher integrates the following third-party components:
 
-- No data is sold to any party
-- No data is shared for advertising purposes
-- No data is shared with analytics providers
-- No data is transferred outside the device for any reason
+| Component | Purpose | Data sent |
+|---|---|---|
+| Open-Meteo (open-meteo.com) | Fetches current weather conditions for the weather live tile | Approximate location (city-level); no personal identifier |
+| Coil (open-source image library) | Renders application icons and images | No user data |
+| Google Play Services — Location | Obtains coarse device location for weather | Approximate location, used only for weather API call |
+
+ReLauncher does **not** integrate:
+- Advertising networks
+- Analytics platforms (e.g., Firebase Analytics, Mixpanel, Amplitude)
+- Crash reporting services that transmit data externally (e.g., Crashlytics, Sentry)
+- Social media SDKs
+- Attribution or marketing tracking tools
 
 ---
 
-## 9. Data Retention and Deletion
+## 9. Data Sharing
+
+ReLauncher does not sell, rent, or share personal data with any third party. The only external data transmission is the city-level location sent to Open-Meteo (open-meteo.com), which does not include any personal identifier and is not retained by ReLauncher.
+
+---
+
+## 10. Data Retention and Deletion
 
 All data stored by ReLauncher (tile configuration, theme preferences, hidden apps list, app usage frequency) is stored locally on your device within the application's private sandbox. This data persists only as long as the application is installed.
 
@@ -166,13 +186,13 @@ All data stored by ReLauncher (tile configuration, theme preferences, hidden app
 
 ---
 
-## 10. Security
+## 11. Security
 
 ReLauncher stores all local data within Android's application sandbox, which restricts access from other applications. The Room database used to store the hidden apps list is protected by Android's standard file-level encryption on supported devices. No sensitive data is written to external storage or shared storage locations accessible by other apps.
 
 ---
 
-## 11. Your Rights
+## 12. Your Rights
 
 Depending on your location, you may have the right to:
 
@@ -180,29 +200,26 @@ Depending on your location, you may have the right to:
 - **Delete** your data (by clearing app data or uninstalling the app)
 - **Object** to or restrict processing (by revoking individual permissions via Android Settings)
 
-Since all data is stored exclusively on your device and no data is transmitted externally, you have complete direct control over your data at all times.
+Since all data is stored exclusively on your device and no personal data is transmitted externally, you have complete direct control over your data at all times.
 
 ---
 
-## 12. Changes to This Policy
+## 13. Changes to This Policy
 
 If we make material changes to this Privacy Policy, we will update the "Last updated" date at the top of this document and publish the revised version at the same URL. Continued use of ReLauncher after changes are posted constitutes acceptance of the updated policy.
 
-We encourage you to review this page periodically.
-
 ---
 
-## 13. Contact
+## 14. Contact
 
 If you have questions, concerns, or requests related to this Privacy Policy, please open an issue in the ReLauncher GitHub repository.
 
 ---
 
-## 14. Governing Law
+## 15. Governing Law
 
-This Privacy Policy is governed by applicable data protection laws. For users in the European Union, the processing described in this policy is based on the legitimate interest of providing core launcher functionality, entirely within the user's device, with no external data transmission.
+This Privacy Policy is governed by applicable data protection laws. For users in the European Union, the processing described in this policy is based on the legitimate interest of providing core launcher functionality. Location data used for weather is processed under your explicit consent (permission grant) and is not retained beyond the immediate API call.
 
 ---
 
-*This Privacy Policy is effective as of March 28, 2026.*
-
+*This Privacy Policy is effective as of March 28, 2026. Last updated April 18, 2026.*
